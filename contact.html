@@ -304,7 +304,7 @@ footer{border-top:1px solid #1f2320}
     <input id="cin" name="q" maxlength="500" placeholder="Type a question…" aria-label="Your question" enterkeyhint="send">
     <button type="submit" id="csend">Send</button>
   </form>
-  <div class="cnote">AI assistant. It can make mistakes, so for anything important email support@sepify.com. Messages are processed by our AI provider; please don't share personal or payment details. <a href="/privacy#chat">Privacy</a></div>
+  <div class="cnote">AI assistant. It can make mistakes, so for anything important email support@sepify.com. Messages are processed by our AI provider and saved (without your name or IP) so we can improve Sepify; please don't share personal or payment details. <a href="/privacy#chat">Privacy</a></div>
 </div>
 
 <footer>
@@ -315,6 +315,8 @@ footer{border-top:1px solid #1f2320}
 </footer>
 
 <script>
+window.chatId=window.chatId||(function(){var id='';return function(){if(!id){try{id=crypto.randomUUID()}catch(e){id=''}}return id||undefined}})();
+
 (function(){
   var bm=document.getElementById('bm'), by=document.getElementById('by'), amt=document.getElementById('amt'), per=document.getElementById('per');
   if (!bm) { bm = by = document.createElement('button'); amt = per = document.createElement('span'); }
@@ -431,7 +433,7 @@ footer{border-top:1px solid #1f2320}
       add('u', q); history.push({role:'user', content:q});
       send.disabled = true;
       var t = document.createElement('div'); t.className = 'typing'; t.textContent = 'Typing…'; log.appendChild(t); log.scrollTop = log.scrollHeight;
-      fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({messages: history.slice(-12)})})
+      fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({messages: history.slice(-12), cid: chatId(), page: location.pathname})})
         .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
         .then(function(x){
           t.remove();

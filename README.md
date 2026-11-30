@@ -8,7 +8,7 @@ The Sepify Shift marketing site, deployed on Vercel. Plain static files plus two
 - `sepify-shift-tour.html`: the interactive tour embedded on the homepage (voiceover and music are inside the file)
 - `favicon.svg`: the "s." icon
 - `api/site.js`: tells the page whether to show the founding offer, the spots count and the chat
-- `api/chat.js`: the AI assistant (Claude, or OpenAI if only that key is set)
+- `api/chat.js`: the AI assistant (Claude, or OpenAI if only that key is set). Each question and answer is saved to Supabase table `website_chat_logs` (via the `log_website_chat` function; no IP, name or email; auto-deleted after 12 months). Read them in Supabase → Table editor → website_chat_logs. Set `CHAT_LOGGING=off` in Vercel to stop saving.
 - `api/_facts.js`: **what the assistant knows and its rules. Edit this to change its answers.**
 - `api/contact.js`: sends contact form messages to support@sepify.com
 - `api/_offer.js`: founding offer terms (Pro at $39 for the first 20 businesses) and the live spots count, read from the app at app.sepify.com/api/sepify-billing/founding (count shows at 5 or fewer left)
