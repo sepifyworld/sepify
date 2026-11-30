@@ -105,7 +105,7 @@
   <p><button type="button" class="btn primary" data-cookie-settings>Change cookie settings</button></p>
 
   <h2 id="chat">AI chat</h2>
-  <p>The &ldquo;Ask about Sepify Shift&rdquo; chat is answered by an AI. What you type is sent to our AI provider (currently Anthropic) to write the reply. We don&rsquo;t save chat conversations on our servers; the conversation lives in your browser tab and is gone when you close it. To stop abuse, your IP address is held in our server&rsquo;s memory for about 10 minutes. Please don&rsquo;t type personal, health or payment details into the chat.</p>
+  <p>The &ldquo;Ask about Sepify Shift&rdquo; chat is answered by an AI. What you type is sent to our AI provider (currently Anthropic) to write the reply. We save each question you type and the AI&rsquo;s answer in our database, with the date and the page you were on, so we can see what businesses want to know and improve Sepify and this website. We don&rsquo;t save your name, email or IP address with it, and we delete chat records after 12 months. The conversation on screen lives in your browser tab and is gone when you close it. To stop abuse, your IP address is held in our server&rsquo;s memory for about 10 minutes. Please don&rsquo;t type personal, health or payment details into the chat.</p>
 
   <h2 id="contact">Contact form</h2>
   <p>When you send the contact form, we use your name, business name, email and message only to reply to you and help with your request. The message is delivered to our support inbox by our email provider (Resend). If email sending isn&rsquo;t available, the form opens your own email app instead. We won&rsquo;t add you to a mailing list unless you ask us to, and every marketing email we send has an unsubscribe link.</p>
@@ -115,6 +115,7 @@
   <ul>
     <li><b>Vercel</b>: website hosting and, if you allow it, analytics</li>
     <li><b>Anthropic</b>: answers chat questions</li>
+    <li><b>Supabase</b>: our database, which stores chat questions and answers</li>
     <li><b>Resend</b>: delivers contact form messages</li>
     <li><b>Our email provider</b>: hosts our support inbox</li>
   </ul>
@@ -125,7 +126,7 @@
 
   <h2 id="keep">How long we keep it</h2>
   <ul>
-    <li>Chat: not stored by us.</li>
+    <li>Chat questions and answers: 12 months, then deleted automatically.</li>
     <li>Contact messages: until your request is handled, then up to 2 years after our last exchange for normal business records, unless the law requires longer.</li>
     <li>Analytics: no personal details; reports are kept as aggregate counts.</li>
     <li>Your cookie choice: on your own device for 12 months.</li>

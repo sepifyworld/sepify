@@ -12,6 +12,30 @@ function limited(ip) {
   return list.length > 20;
 }
 
+// Saves each question and answer to Sepify's database (Supabase table website_chat_logs)
+// so the team can see what visitors ask. No IP, name or email is saved.
+// The key below is Supabase's public "publishable" key: it can only call log_website_chat(),
+// which can add a row but never read the table.
+const LOG_URL = (process.env.SEPIFY_SUPABASE_URL || 'https://tovqbrnqvvzbdvyfobrr.supabase.co').trim();
+const LOG_KEY = (process.env.SEPIFY_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_M7LcPp_B5viWLWytlbQM_A_MXLLG9nV').trim();
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function logChat(body, question, answer) {
+  if (process.env.CHAT_LOGGING === 'off') return;
+  try {
+    const cid = typeof body.cid === 'string' && UUID.test(body.cid) ? body.cid : null;
+    const page = typeof body.page === 'string' ? body.page.slice(0, 120) : null;
+    await fetch(`${LOG_URL}/rest/v1/rpc/log_website_chat`, {
+      method: 'POST',
+      headers: { apikey: LOG_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({ p_conversation: cid, p_page: page, p_question: question.slice(0, 600), p_answer: answer.slice(0, 4000) }),
+      signal: AbortSignal.timeout(2000),
+    });
+  } catch (e) {
+    console.error('chat log error', e.message);
+  }
+}
+
 function clean(messages) {
   if (!Array.isArray(messages)) return null;
   const out = messages
@@ -79,7 +103,9 @@ export default async function handler(req, res) {
     } else {
       return res.status(503).json({ error: 'Chat is not set up yet.' });
     }
-    res.status(200).json({ reply: reply || "I can only speak to Sepify Shift: PIN and face check punch-in on any tablet, a live view of who's working from your phone, and payroll-ready hours, free for 14 days. How do you track your team's hours today?" });
+    reply = reply || "I can only speak to Sepify Shift: PIN and face check punch-in on any tablet, a live view of who's working from your phone, and payroll-ready hours, free for 14 days. How do you track your team's hours today?";
+    await logChat(body, messages[messages.length - 1].content, reply);
+    res.status(200).json({ reply });
   } catch (e) {
     console.error('chat error', e.message);
     res.status(502).json({ error: 'The assistant is unavailable right now. Please try again shortly.' });
