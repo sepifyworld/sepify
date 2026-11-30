@@ -1010,3 +1010,15 @@ p.tabnote{display:grid!important;grid-template-columns:auto 1fr auto;align-items
 p.tabnote[hidden]{display:none!important}
 .tabnote .gd{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
 .tabnote button{border:0;background:none;color:var(--mute);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+
+/* SEO landing pages: comparison tables and "keep reading" links */
+.cmpwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px}
+.cmp{width:100%;min-width:560px;border-collapse:collapse;font:400 15px/1.5 var(--f-body);color:var(--text)}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cmp thead th{font:600 12px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cmp tbody th{font-weight:600;color:var(--white)}
+.cmp td:last-child{color:var(--white)}
+.related{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-top:28px}
+.related .fine{margin:0;width:100%}
+.related .more{color:var(--gt);font-weight:600;text-decoration:none}
+.related .more:hover{text-decoration:underline;text-underline-offset:3px}

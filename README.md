@@ -25,6 +25,9 @@ Never put keys in the website files. Only in Vercel's settings.
 
 ## Pages and SEO (Nov 2026)
 - `restaurant-time-clock.html`: landing page for restaurant time clock searches (sepify.com/restaurant-time-clock)
+- `employee-punch-in-system.html`: landing page for "employee punch in system", "easy way for employees to punch in", "clock in app" searches (sepify.com/employee-punch-in-system)
+- `stop-buddy-punching.html`: landing page for "how to stop buddy punching" searches (sepify.com/stop-buddy-punching)
+- Landing pages share the header and footer of `restaurant-time-clock.html`; each has its own FAQPage + BreadcrumbList data built from its visible FAQ. Footer links to all landing pages on every page.
 - `site.css`: shared styles for the homepage and the restaurant page
 - `og.png` (share image), `logo.png` (used in Google's structured data), `apple-touch-icon.png`
 - Structured data: Organization, WebSite and SoftwareApplication on the homepage; FAQPage on both pages (built from each page's FAQ, so keep them matching); BreadcrumbList on the restaurant page
@@ -34,7 +37,7 @@ Never put keys in the website files. Only in Vercel's settings.
 
 **Free trial (Nov 2026):** 14 days, card required, one per business; it replaced the 30-day money-back guarantee.
 
-**When the offer changes**, update it in all of these places: the homepage hero line, pricing card and guarantee box, FAQ "How does billing work?", final call to action, the chat chip, the homepage SoftwareApplication offer; `restaurant-time-clock.html` hero line, pricing section and final call to action; and `api/_facts.js`.
+**When the offer changes**, update it in all of these places: the homepage hero line, pricing card and guarantee box, FAQ "How does billing work?", final call to action, the chat chip, the homepage SoftwareApplication offer; `restaurant-time-clock.html`, `employee-punch-in-system.html` and `stop-buddy-punching.html` hero line, pricing section, FAQ price answers and final call to action; and `api/_facts.js`.
 
 ## Visitor analytics (Nov 2026)
 - `analytics.js` (loaded on every page) turns on Vercel Web Analytics: page views, referrers, countries, devices. No cookies. **Only loads after the visitor accepts analytics in the consent banner.**
