@@ -973,9 +973,30 @@ header.scrolled{background:rgba(255,255,255,.95)!important;box-shadow:0 8px 24px
 .herovid-pause.is-paused .pl{display:block}
 @media (max-width:640px){.herovid{border-radius:20px}}
 /* founding offer lives inside the Pro card */
-.pro-found{display:flex;flex-direction:column;gap:8px;margin:-6px 0 -4px}
+.pro-found{display:flex;flex-direction:column;gap:8px;margin:-8px 0 0}
 .pro-found .found-tag{margin:0;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--gt);background:rgba(18,183,106,.14);border-radius:999px;padding:6px 12px}
 .pro-found .found-tag .gd{width:8px;height:8px;border-radius:50%;background:var(--green)}
 .pro-found .pf-line{margin:0;color:var(--text);font-size:15px}
 .plan .pf-fine{margin:0;color:var(--soft);font-size:13px;line-height:1.45}
 #plan-pro .amount s{color:var(--soft);margin-left:8px}
+/* phones: Essential and Pro side by side, compact */
+@media (max-width:860px){
+  .price.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .price.two .plan{padding:16px 14px;gap:14px;border-radius:18px}
+  .price.two .plan .name{font-size:17px;gap:5px;flex-wrap:wrap}
+  .price.two .plan .pmark.sm svg{height:18px}
+  .price.two .plan .pword{font-size:18px}
+  .price.two .plan .name .tier{margin-left:0;font-size:12px;padding:4px 8px}
+  .price.two .amount{gap:4px 6px}
+  .price.two .amount b{font-size:40px}
+  .price.two .amount s{font-size:16px;margin-left:0!important}
+  .price.two .amount .per{flex-basis:100%;font-size:12px;line-height:1.35}
+  .price.two .plan ul{gap:8px;font-size:13px;line-height:1.35}
+  .price.two .plan li{gap:8px}
+  .price.two .plan li::before{width:6px;height:6px}
+  .price.two .plan .btn{align-self:stretch!important;justify-content:center;text-align:center;font-size:13px;line-height:1.2;white-space:normal;padding:12px 8px;height:auto}
+  .pro-found{gap:6px;margin:-4px 0 0}
+  .pro-found .found-tag{font-size:11px;padding:5px 9px;gap:6px}
+  .pro-found .pf-line{font-size:12px;line-height:1.4}
+  .plan .pf-fine{font-size:11px}
+}
