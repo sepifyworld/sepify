@@ -5,7 +5,7 @@
 //   Section reached  -> which parts of the homepage they scrolled to
 //   Get started      -> clicked a signup button (where on the page, which plan)
 //   Tour opened, Chat opened, Chat question, Quiz finished, Contact click, Contact sent
-// Custom events show up in Vercel only on the Pro plan; page views work on every plan.
+// Custom events show up in Vercel only on the Pro plan, with at most 2 details each; page views work on every plan.
 (function () {
   function allowed() { return !!(window.sepifyConsent && window.sepifyConsent.analytics); }
   var loaded = false;
@@ -53,11 +53,11 @@
     var href = a.getAttribute('href') || '';
     if (href.indexOf('app.sepify.com/signup') !== -1) {
       var plan = (href.match(/[?&]plan=([a-z]+)/) || [])[1] || 'none';
-      track('Get started', { where: where(a), plan: plan, page: page });
+      track('Get started', { where: page === '/home' ? where(a) : page, plan: plan });
     } else if (href.indexOf('app.sepify.com/login') !== -1) {
       track('Log in click', { page: page });
     } else if (/^\/contact\b/.test(href)) {
-      track('Contact click', { where: where(a), page: page });
+      track('Contact click', { where: page === '/home' ? where(a) : page });
     } else if (a.id === 'tourOpen') {
       track('Tour opened', null, true);
     } else if (a.id === 'cbtn') {
