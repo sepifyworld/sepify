@@ -1000,3 +1000,13 @@ header.scrolled{background:rgba(255,255,255,.95)!important;box-shadow:0 8px 24px
   .pro-found .pf-line{font-size:12px;line-height:1.4}
   .plan .pf-fine{font-size:11px}
 }
+/* clickable tablet cards */
+a.tabpick{text-decoration:none;color:inherit;cursor:pointer}
+a.tabpick:hover{border-color:var(--green);transform:translateY(-2px)}
+a.tabpick:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.tabgo{margin-top:auto;font-weight:600;color:var(--gt);font-size:15px}
+a.tabpick.picked{border-color:var(--green)!important;box-shadow:0 0 0 2px rgba(18,183,106,.35)}
+p.tabnote{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:rgba(18,183,106,.12);color:var(--text);font-size:15px}
+p.tabnote[hidden]{display:none!important}
+.tabnote .gd{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.tabnote button{border:0;background:none;color:var(--mute);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
