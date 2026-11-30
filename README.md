@@ -35,7 +35,7 @@ Never put keys in the website files. Only in Vercel's settings.
 
 **Plans (Nov 2026):** Essential $35 / Pro $65 per location per month ($350 / $650 a year), founding Pro $39 / $390 for the first 20. Prices live in the app and Stripe; the site only displays them.
 
-**Free trial (Nov 2026):** 14 days, card required, one per business; it replaced the 30-day money-back guarantee.
+**Free trial (Nov 30, 2026):** 14 days, **no credit card needed to start** (add a card before day 15 to keep going), one per business; it replaced the 30-day money-back guarantee. Keep "no credit card needed" wording consistent on every page and in `api/_facts.js`.
 
 **When the offer changes**, update it in all of these places: the homepage hero line, pricing card and guarantee box, FAQ "How does billing work?", final call to action, the chat chip, the homepage SoftwareApplication offer; `restaurant-time-clock.html`, `employee-punch-in-system.html` and `stop-buddy-punching.html` hero line, pricing section, FAQ price answers and final call to action; and `api/_facts.js`.
 
