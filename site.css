@@ -1022,3 +1022,62 @@ p.tabnote[hidden]{display:none!important}
 .related .fine{margin:0;width:100%}
 .related .more{color:var(--gt);font-weight:600;text-decoration:none}
 .related .more:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---- Tablet section: the real time clock screen (Dec 2, 2026) ----
+   Rebuilt from sepify-app (ClockInPage, PinKeypad, KioskClock,
+   KioskSuccessScreen, SepifyCornerMark) with a Sepify business's green
+   theme. The screen is laid out at the tablet's own size (534 x 890 CSS px,
+   an 8.7" Android tablet in portrait) and scaled: 1em = 16 tablet px. */
+.tabhero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:40px}
+@media (max-width:860px){.tabhero{grid-template-columns:1fr;gap:28px}}
+.kdemo{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.kdemo figcaption{font-size:14px;color:var(--mute)}
+.kdev{position:relative;width:min(100%,340px);aspect-ratio:534/890;padding:5.5% 4.6%;box-sizing:content-box;background:#16181a;border-radius:7% / 4.4%;box-shadow:0 0 0 1.5px #2c2f31,0 30px 60px -18px rgba(13,26,19,.45),inset 0 0 0 1px rgba(255,255,255,.05)}
+@media (max-width:860px){.kdev{width:min(78vw,320px)}}
+.kcam{position:absolute;top:2.6%;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#0b0c0d;box-shadow:inset 0 0 0 1.5px #24272a}
+.kscr{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2.5%;background:#0a0a0a;color:#fff;container-type:inline-size;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+.kscr>*{font-size:calc(100cqw / 33.375)}
+.kv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1em;transition:opacity .35s ease,transform .35s ease}
+.kv-pin{gap:1.5em}
+.kv-ok{opacity:0;transform:scale(.98);pointer-events:none}
+.kdemo.kdone .kv-pin{opacity:0;transform:scale(.98)}
+.kdemo.kdone .kv-ok{opacity:1;transform:none}
+/* Sepify's corner mark: the S with the breathing green "go" dot. */
+.kmark{position:absolute;top:1em;right:1.1em;width:3.25em;height:3.25em;opacity:.8;z-index:2}
+.kmark-dot{position:absolute;z-index:3;top:calc(1em + 3.25em * .3245);right:calc(1.1em + 3.25em * (1 - .735));width:calc(3.25em * .156);height:calc(3.25em * .156);transform:translate(50%,-50%);border-radius:999px;background:#12b76a;animation:kbreath 2.6s ease-out infinite}
+@keyframes kbreath{0%{box-shadow:0 0 0 0 rgb(18 183 106/.55)}70%{box-shadow:0 0 0 .55em rgb(18 183 106/0)}100%{box-shadow:0 0 0 0 rgb(18 183 106/0)}}
+.klogo{height:3.2em;width:auto}
+.kloc small{display:block;font-size:.875em;line-height:1.25rem;line-height:1.43;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:.25em}
+.kloc b{display:block;font-size:1.5em;line-height:1.33;font-weight:700;background:linear-gradient(135deg,#32d583,#12b76a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.kclock{margin-top:-.5em}
+.kclock b{display:block;font-size:1.875em;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.kclock small{display:block;margin-top:.25em;font-size:.875em;color:rgba(255,255,255,.55)}
+.khead{width:100%;margin-bottom:.5em}
+.khead b{display:block;font-size:1.875em;line-height:1.2;font-weight:700;margin-bottom:.27em}
+.khead small{display:block;font-size:1em;line-height:1.75;letter-spacing:.025em;color:rgba(255,255,255,.5)}
+.kcard{width:100%;max-width:24em;box-sizing:border-box;padding:1.5em;border-radius:1em;background:rgba(26,26,26,.8);border:1px solid rgba(255,255,255,.1)}
+.kdots{display:flex;justify-content:center;gap:1em;margin-bottom:1.25em}
+.kdots i{width:3.25em;height:3.25em;border-radius:1em;box-sizing:border-box;border:2px solid rgba(255,255,255,.2);background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#12b76a;transition:background-color 60ms ease,border-color 60ms ease}
+.kdots i.on{border-color:#12b76a;background:rgba(18,183,106,.1)}
+.kdots i.on::after{content:"•";font-size:1.4em}
+.kkeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}
+.kk{height:3.75em;border-radius:1em;box-sizing:border-box;background:#2a2a2a;border:1px solid transparent;display:flex;align-items:center;justify-content:center;line-height:1;font-weight:600;transition:background-color 60ms ease,border-color 60ms ease,transform 60ms ease}
+.kk[data-k]{font-size:1.5em;height:2.5em;border-radius:.6667em}
+.kk.kk-sm{font-size:.875em;height:4.2857em;border-radius:1.1429em;font-weight:500;color:rgba(255,255,255,.7)}
+.kk-ic{color:rgba(255,255,255,.7)}
+.kk-ic svg{width:1.75em;height:1.75em}
+.kk.down{background:color-mix(in srgb,#32d583 22%,transparent);border-color:color-mix(in srgb,#32d583 45%,transparent);transform:scale(.96)}
+/* "Clocked In" (KioskSuccessScreen) */
+.kv-ok{max-width:28em;margin:0 auto;padding:0 1.5em}
+.kok{width:6em;height:6em;border-radius:50%;margin:0 auto 2em;display:flex;align-items:center;justify-content:center;color:#0a0a0a;background:linear-gradient(135deg,#32d583,#039855);box-shadow:0 25px 50px -12px rgba(18,183,106,.3)}
+.kok svg{width:3em;height:3em}
+.koklab{display:block;font-size:1.25em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#12b76a;margin-bottom:.4em}
+.kname{display:block;font-size:1.875em;font-weight:700;margin-bottom:.27em}
+.kv-ok .kloc{margin:.5em 0 2.5em}
+.kokt{display:block;font-size:1em;color:rgba(255,255,255,.4);margin-bottom:2.5em}
+.kbar{width:100%;height:.25em;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.kbar::before{content:"";position:absolute;left:0;right:0;top:-2em;border-top:1px solid rgba(255,255,255,.1)}
+.kbar i{display:block;height:100%;width:100%;border-radius:999px;background:#12b76a;transform-origin:left}
+.kdemo.kdone .kbar i{animation:kdrain 2.8s linear forwards}
+@keyframes kdrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.kmark-dot{animation:none}.kv{transition:none}}
