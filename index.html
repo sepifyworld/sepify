@@ -204,10 +204,39 @@
 </div>
 
   <section class="in sec" id="tablet" aria-labelledby="tab">
-    <div class="sechead reveal">
-      <div class="eyebrow">Your tablet</div>
-      <h2 id="tab">Use yours, or get one ready to go.</h2>
-      <p>Your team punches in on a tablet at your location. Right after you pick your plan, you choose: use your own, or get one ready to go. A tablet is a one-time purchase, separate from your subscription.</p>
+    <div class="tabhero">
+      <div class="sechead reveal">
+        <div class="eyebrow">Your tablet</div>
+        <h2 id="tab">Use yours, or get one ready to go.</h2>
+        <p>Your team punches in on a tablet at your location. Right after you pick your plan, you choose: use your own, or get one ready to go. Buy it once or pay monthly, separate from your subscription.</p>
+      </div>
+      <figure class="kdemo reveal" aria-label="The Sepify time clock on a tablet: an employee types their PIN and is clocked in.">
+        <div class="kdev">
+          <i class="kcam" aria-hidden="true"></i>
+          <div class="kscr" aria-hidden="true">
+            <img class="kmark" src="/media/kiosk/sepify-s-mark-white.svg" alt="" width="64" height="64"><i class="kmark-dot"></i>
+            <div class="kv kv-pin">
+              <img class="klogo" src="/media/kiosk/sepify-logo-white.svg" alt="" width="400" height="142">
+              <div class="kloc"><small>Location</small><b>Downtown</b></div>
+              <div class="kclock"><b class="kt">7:45 AM</b><small class="kd">Monday, December 7</small></div>
+              <div class="khead"><b>Employee Time Clock</b><small class="kst">Enter Your 4-Digit PIN</small></div>
+              <div class="kcard">
+                <div class="kdots"><i></i><i></i><i></i><i></i></div>
+                <div class="kkeys"><span class="kk" data-k="1">1</span><span class="kk" data-k="2">2</span><span class="kk" data-k="3">3</span><span class="kk" data-k="4">4</span><span class="kk" data-k="5">5</span><span class="kk" data-k="6">6</span><span class="kk" data-k="7">7</span><span class="kk" data-k="8">8</span><span class="kk" data-k="9">9</span><span class="kk kk-sm">Clear</span><span class="kk" data-k="0">0</span><span class="kk kk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z"/></svg></span></div>
+              </div>
+            </div>
+            <div class="kv kv-ok">
+              <div class="kok"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <small class="koklab">Clocked In</small>
+              <b class="kname">Alex</b>
+              <div class="kloc"><small>Location</small><b>Downtown</b></div>
+              <small class="kokt">7:45:12 AM</small>
+              <div class="kbar"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>The real Sepify time clock, as your team sees it.</figcaption>
+      </figure>
     </div>
     <div class="tabs2 reveal-kids">
       <a class="plan tabpick" href="#pricing" data-tablet="own">
@@ -687,6 +716,36 @@ window.chatId=window.chatId||(function(){var id='';return function(){if(!id){try
     try { var u = new URL(a.href); u.searchParams.set('tablet', pick); a.href = u.toString(); } catch(err){}
   }, true);
   show();
+})();
+</script>
+<script>
+/* Tablet section: the real time clock, typing a PIN then "Clocked In" (loops while on screen). */
+(function(){
+  var d=document.querySelector('.kdemo'); if(!d) return;
+  var dots=[].slice.call(d.querySelectorAll('.kdots i')), st=d.querySelector('.kst');
+  var kt=d.querySelector('.kt'), kd=d.querySelector('.kd'), okt=d.querySelector('.kokt'), bar=d.querySelector('.kbar i');
+  function clock(){var n=new Date();kt.textContent=n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});kd.textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
+  clock(); setInterval(clock,30000);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ dots[0].classList.add('on'); dots[1].classList.add('on'); return; }
+  var on=false, run=0;
+  function wait(ms,id){return new Promise(function(r,x){setTimeout(function(){ id===run&&on ? r() : x(); },ms);});}
+  function press(k){var e=d.querySelector('.kk[data-k="'+k+'"]'); if(!e) return; e.classList.add('down'); setTimeout(function(){e.classList.remove('down');},150);}
+  function reset(){dots.forEach(function(x){x.classList.remove('on');}); st.textContent='Enter Your 4-Digit PIN'; d.classList.remove('kdone'); bar.style.animation='none'; void bar.offsetWidth; bar.style.animation='';}
+  function loop(id){
+    var pin='7259', p=wait(1200,id);
+    pin.split('').forEach(function(k,i){ p=p.then(function(){press(k); dots[i].classList.add('on'); return wait(420,id);}); });
+    p.then(function(){ st.textContent='Checking PIN\u2026'; return wait(650,id); })
+     .then(function(){ okt.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}); d.classList.add('kdone'); return wait(3100,id); })
+     .then(function(){ reset(); return wait(600,id); })
+     .then(function(){ loop(id); }, function(){});
+  }
+  function start(){ if(on) return; on=true; run++; reset(); loop(run); }
+  function stop(){ on=false; run++; reset(); }
+  if ('IntersectionObserver' in window){
+    function inView(){ var r=d.getBoundingClientRect(); return r.bottom>0 && r.top<innerHeight; }
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.target!==d) return; if(!inView()) stop(); else if(e.intersectionRatio>=.3 && !document.hidden) start(); }); },{threshold:[0,.3]}).observe(d);
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else if(inView()) start(); });
+  } else start();
 })();
 </script>
 </body>
