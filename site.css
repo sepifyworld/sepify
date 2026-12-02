@@ -1081,3 +1081,13 @@ p.tabnote[hidden]{display:none!important}
 .kdemo.kdone .kbar i{animation:kdrain 2.8s linear forwards}
 @keyframes kdrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.kmark-dot{animation:none}.kv{transition:none}}
+
+/* Three ways to clock in (tablet section, Dec 2, 2026) */
+.ways{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:way}
+.ways li{counter-increment:way;position:relative;padding:16px 18px 16px 58px;border:1px solid var(--line);border-radius:18px;background:var(--card,#fff);display:flex;flex-direction:column;gap:4px}
+.ways li::before{content:counter(way);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font:700 14px/28px var(--f-display);text-align:center}
+.ways b{font:600 18px/1.25 var(--f-display);color:var(--white)}
+.ways span{color:var(--mute);font-size:16px}
+.ways em{font-style:normal;font-size:15px;color:var(--gt,#0a8a4f)}
+.ways em::before{content:"Example: ";font-weight:600}
+.tabsh{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px}
