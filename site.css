@@ -1041,7 +1041,7 @@ p.tabnote[hidden]{display:none!important}
 .kv-pin{gap:1.5em}
 .kv-ok{opacity:0;transform:scale(.98);pointer-events:none}
 .kdemo.kdone .kv-pin{opacity:0;transform:scale(.98)}
-.kdemo.kdone .kv-ok{opacity:1;transform:none}
+.kdemo.kdone .kv-ok{opacity:1;transform:none;transition-delay:.25s}
 /* Sepify's corner mark: the S with the breathing green "go" dot. */
 .kmark{position:absolute;top:1em;right:1.1em;width:3.25em;height:3.25em;opacity:.8;z-index:2}
 .kmark-dot{position:absolute;z-index:3;top:calc(1em + 3.25em * .3245);right:calc(1.1em + 3.25em * (1 - .735));width:calc(3.25em * .156);height:calc(3.25em * .156);transform:translate(50%,-50%);border-radius:999px;background:#12b76a;animation:kbreath 2.6s ease-out infinite}
@@ -1082,12 +1082,92 @@ p.tabnote[hidden]{display:none!important}
 @keyframes kdrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.kmark-dot{animation:none}.kv{transition:none}}
 
-/* Three ways to clock in (tablet section, Dec 2, 2026) */
-.ways{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:way}
-.ways li{counter-increment:way;position:relative;padding:16px 18px 16px 58px;border:1px solid var(--line);border-radius:18px;background:var(--card,#fff);display:flex;flex-direction:column;gap:4px}
-.ways li::before{content:counter(way);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font:700 14px/28px var(--f-display);text-align:center}
-.ways b{font:600 18px/1.25 var(--f-display);color:var(--white)}
-.ways span{color:var(--mute);font-size:16px}
-.ways em{font-style:normal;font-size:15px;color:var(--gt,#0a8a4f)}
-.ways em::before{content:"Example: ";font-weight:600}
+/* Three ways to clock in: tap one to see it on the tablet (Dec 2, 2026) */
+.waysh{margin:6px 0 0;font-size:15px;font-weight:600;color:var(--gt)}
+.ways{margin:8px 0 0;display:flex;flex-direction:column;gap:10px}
+.way{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:4px;padding:15px 18px 15px 58px;border:1.5px solid var(--line);border-radius:18px;background:var(--card,#fff);transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.way:hover{border-color:var(--green)}
+.way:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.way[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 3px rgba(18,183,106,.18)}
+.way i{position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--white);font:700 14px/28px var(--f-display);font-style:normal;text-align:center;transition:background .15s ease,color .15s ease}
+.way[aria-pressed="true"] i{background:var(--green);color:#fff}
+.way b{font:600 18px/1.25 var(--f-display);color:var(--white)}
+.way span{color:var(--mute);font-size:16px;line-height:1.45}
+.way em{font-style:normal;font-size:15px;color:var(--gt)}
+.way em::before{content:"Example: ";font-weight:600}
 .tabsh{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px}
+
+/* Ready-to-go tablet: recommended (arrives locked in kiosk mode) */
+a.tabpick.tabrec{position:relative;border-color:var(--green)}
+.recbadge{position:absolute;top:-12px;left:24px;background:var(--green);color:#fff;font:600 12px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.tabrec .tmute strong{color:var(--white);font-weight:600}
+
+/* Tablet demo: face check, PIN + photo and phone screens (from sepify-app) */
+.kdemo{position:relative}
+.kv-face,.kv-photo,.kv-qr{opacity:0;transform:scale(.98);pointer-events:none}
+.kdemo[data-v="face"] .kv-face,.kdemo[data-v="photo"] .kv-photo,.kdemo[data-v="qr"] .kv-qr{opacity:1;transform:none}
+.kdemo[data-v="face"] .kv-pin,.kdemo[data-v="photo"] .kv-pin,.kdemo[data-v="qr"] .kv-pin{opacity:0;transform:scale(.98)}
+.kv-face{gap:1.4em}
+.kfname{font-size:1.75em;font-weight:700}
+.kring{position:relative;width:17em;height:17em;border-radius:50%;padding:.45em;box-sizing:border-box;background:conic-gradient(#32d583 var(--kp,0%),rgba(255,255,255,.14) 0);transition:--kp .4s}
+.kcamv{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,#3a3f3c,#1a1c1b 70%);display:flex;align-items:flex-end;justify-content:center;color:rgba(255,255,255,.55)}
+.kcamv svg{width:72%;height:auto;margin-bottom:-2%}
+.kscan{position:absolute;left:12%;right:12%;top:20%;height:2px;background:linear-gradient(90deg,transparent,#32d583,transparent);opacity:0}
+.kdemo.scan .kscan{opacity:1;animation:kscan 1.2s ease-in-out infinite alternate}
+@keyframes kscan{from{top:22%}to{top:76%}}
+.kdemo.match .kring{background:#32d583;box-shadow:0 0 2.2em rgba(50,213,131,.35)}
+.kfh{font-size:1.5em;font-weight:700;min-height:1.3em}
+.kfs{font-size:1em;color:rgba(255,255,255,.6);min-height:1.4em}
+.kv-photo{gap:.9em;justify-content:center;padding:1.5em}
+.kph-eb{font-size:.8em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#32d583}
+.kph-name{font-size:2em;font-weight:700}
+.kph-frame{position:relative;width:100%;aspect-ratio:4/3;border-radius:1.5em;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a3f3c,#141615 72%);border:1px solid rgba(255,255,255,.12);display:flex;align-items:flex-end;justify-content:center;color:rgba(255,255,255,.5)}
+.kph-frame svg{width:46%;margin-bottom:-1%}
+.kph-count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6em;font-weight:800;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.kph-count.pop{animation:kpop .8s ease-out both}
+@keyframes kpop{from{opacity:0;transform:scale(1.25)}30%{opacity:1;transform:scale(1)}to{opacity:.85;transform:scale(.96)}}
+.kph-flash{position:absolute;inset:0;background:#fff;opacity:0}
+.kph-flash.go{animation:kflash .25s ease-out both}
+@keyframes kflash{from{opacity:.9}to{opacity:0}}
+.kph-hint{font-size:1.15em;color:rgba(255,255,255,.8)}
+.kph-note{font-size:.8em;color:rgba(255,255,255,.45);max-width:26em}
+.kv-qr{gap:.4em}
+.kq-h{font-size:1.75em;font-weight:700}
+.kq-s{font-size:1em;color:rgba(255,255,255,.6)}
+.kq-code{position:relative;width:14em;height:14em;margin-top:1.5em;border-radius:1em;background:#fff;padding:.625em;box-sizing:border-box}
+.kq-code svg{width:100%;height:100%;display:block}
+.kq-done{position:absolute;inset:0;border-radius:1em;background:#12301f;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.kq-done span{font-size:3em;color:#6ce9a6;line-height:1}
+.kq-done b{margin-top:.4em;font-size:1.125em}
+.kdemo.qrdone .kq-done{opacity:1}
+/* The employee's phone */
+.kphone{position:absolute;right:-22%;bottom:4%;width:40%;aspect-ratio:9/19;border-radius:18% / 8.5%;background:#111;padding:3.5%;box-sizing:border-box;box-shadow:0 0 0 1.5px #2c2f31,0 24px 50px -12px rgba(13,26,19,.55);opacity:0;transform:translate(30%,8%) rotate(6deg);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:4}
+.kdemo.phone .kphone{opacity:1;transform:translate(0,0) rotate(-4deg)}
+@media (max-width:860px){.kphone{right:-9%;width:36%}#tablet{overflow-x:clip}}
+.kp-notch{position:absolute;top:4.5%;left:50%;width:26%;height:2.6%;margin-left:-13%;border-radius:99px;background:#000;z-index:2}
+.kp-scr{position:relative;width:100%;height:100%;border-radius:14% / 6.6%;overflow:hidden;background:#fff;color:#111;container-type:inline-size;font-family:-apple-system,"SF Pro Text",Roboto,system-ui,sans-serif}
+.kp-scr>*{font-size:calc(100cqw / 17)}
+.kp-v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1em;gap:.5em;opacity:0;transition:opacity .3s}
+.kphone[data-p="scan"] .kp-scan,.kphone[data-p="btn"] .kp-btn,.kphone[data-p="ok"] .kp-ok{opacity:1}
+.kp-scan{background:#0c0d0e;color:#fff}
+.kp-view{position:relative;width:11em;height:11em;display:flex;align-items:center;justify-content:center}
+.kp-qr{width:7em;height:7em;background:#fff;padding:.4em;border-radius:.4em;transform:rotate(-6deg)}
+.kp-qr svg{width:100%;height:100%;display:block}
+.kp-corners{position:absolute;inset:0;border-radius:1em;background:linear-gradient(#fff,#fff) top left/2em 3px,linear-gradient(#fff,#fff) top left/3px 2em,linear-gradient(#fff,#fff) top right/2em 3px,linear-gradient(#fff,#fff) top right/3px 2em,linear-gradient(#fff,#fff) bottom left/2em 3px,linear-gradient(#fff,#fff) bottom left/3px 2em,linear-gradient(#fff,#fff) bottom right/2em 3px,linear-gradient(#fff,#fff) bottom right/3px 2em;background-repeat:no-repeat}
+.kp-scan small{font-size:.85em;color:rgba(255,255,255,.75)}
+.kp-btn b{font-size:1.5em}
+.kp-btn small{font-size:.85em;color:rgba(0,0,0,.55)}
+.kp-cta{margin-top:.8em;width:100%;box-sizing:border-box;padding:.85em;border-radius:.9em;background:#12B76A;color:#fff;font-weight:700;font-size:1.05em}
+.kp-wait{opacity:0}
+.kphone.fid .kp-wait{opacity:1}
+.kp-fid{position:absolute;left:50%;top:44%;width:5em;height:5em;margin:-2.5em 0 0 -2.5em;border-radius:1.2em;background:rgba(30,30,30,.92);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s}
+.kp-fid svg{width:3em;height:3em}
+.kphone.fid .kp-fid{opacity:1;transform:none}
+.kphone.fidok .kp-fid{color:#32d583}
+.kp-check{width:4em;height:4em;border-radius:50%;background:rgba(18,183,106,.12);color:#12B76A;display:flex;align-items:center;justify-content:center}
+.kp-check svg{width:2em;height:2em}
+.kp-ok b{font-size:1.25em;margin-top:.4em}
+.kp-at{font-size:.95em;color:rgba(0,0,0,.55);font-variant-numeric:tabular-nums}
+.kp-pill{margin-top:.6em;font-size:.7em;font-weight:600;padding:.4em .8em;border-radius:99px;background:rgba(18,183,106,.1);color:#067647}
+@media (prefers-reduced-motion:reduce){.kphone,.kp-v,.kq-done{transition:none}.kdemo.scan .kscan{animation:none}}
+@property --kp{syntax:'<percentage>';inherits:false;initial-value:0%}
