@@ -1091,3 +1091,8 @@ p.tabnote[hidden]{display:none!important}
 .ways em{font-style:normal;font-size:15px;color:var(--gt,#0a8a4f)}
 .ways em::before{content:"Example: ";font-weight:600}
 .tabsh{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px}
+
+/* Ready-to-go tablet: recommended (arrives locked in kiosk mode) */
+a.tabpick.tabrec{position:relative;border-color:var(--green)}
+.recbadge{position:absolute;top:-12px;left:24px;background:var(--green);color:#fff;font:600 12px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.tabrec .tmute strong{color:var(--white);font-weight:600}
