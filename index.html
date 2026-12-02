@@ -97,6 +97,7 @@
           <button type="button" class="way" data-way="phone" aria-pressed="false"><i>2</i><b>Their own phone</b><span>Type their PIN, scan the code the tablet shows, then confirm with Face ID or a fingerprint.</span><em>Sam scans the code and taps his thumb. Done.</em></button>
           <button type="button" class="way" data-way="photo" aria-pressed="false"><i>3</i><b>PIN + photo</b><span>Type their PIN. The tablet takes a photo you can check later.</span><em>Jordan types her PIN and the tablet snaps her photo.</em></button>
         </div>
+        <p class="waydetail" aria-live="polite"></p>
         <p class="waysoff"><b>No Wi-Fi? No problem.</b> Face check and PIN + photo keep working: clock-ins and clock-outs are saved on the tablet and sent when the internet is back. Phone punch needs the tablet online.</p>
       </div>
       <figure class="kdemo reveal" aria-label="The Sepify time clock on a tablet: an employee types their PIN and is clocked in.">
@@ -822,8 +823,12 @@ window.chatId=window.chatId||(function(){var id='';return function(){if(!id){try
   }
   function start(){ if(on) return; on=true; run++; reset(); loop(run); }
   function stop(){ on=false; run++; reset(); }
+  var det=document.querySelector('.waydetail');
+  function detail(m){ if(!det) return; var w=document.querySelector('.way[data-way="'+m+'"]'); if(!w) return;
+    det.innerHTML=''; var sp=document.createElement('span'); sp.textContent=w.querySelector('span').textContent; var em=document.createElement('em'); em.textContent=w.querySelector('em').textContent; det.appendChild(sp); det.appendChild(em); }
+  detail('face');
   function pick(m){
-    mode=m; ways.forEach(function(w){ w.setAttribute('aria-pressed', w.getAttribute('data-way')===m ? 'true':'false'); });
+    mode=m; detail(m); ways.forEach(function(w){ w.setAttribute('aria-pressed', w.getAttribute('data-way')===m ? 'true':'false'); });
     if(reduced){ still(); return; }
     if(on){ run++; reset(); loop(run); } else start();
   }
