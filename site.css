@@ -1276,3 +1276,12 @@ p.tabnote[hidden]{display:none!important}
   .tabadd .tabs2{margin-top:20px}
   .tabadd-sub{font-size:15px}
 }
+
+/* Pro card tags (Dec 4, 2026): "Selected" and "Founding price" were stacked
+   on top of each other. With the founding offer on, the Pro card has one tag. */
+.founding-on #plan-pro .plansel{display:none}
+.founding-on #plan-pro.picked::before{content:"\2713  Selected \00B7  Founding price"}
+@media (max-width:860px){
+  .founding-on #plan-pro::before{right:auto;left:12px;top:-11px;font-size:11px;padding:6px 9px}
+  .founding-on #plan-pro.picked::before{content:"\2713  Selected"}
+}
