@@ -1258,3 +1258,21 @@ p.tabnote[hidden]{display:none!important}
   .calc .btn{align-self:stretch;justify-content:center}
   .plansel{top:10px;right:10px;font-size:11px}
 }
+
+/* Pricing breathing room (Dec 4, 2026): steps and boxes no longer touch,
+   "Selected" tag sits on the card edge instead of over the logo. */
+.price.two{row-gap:22px}
+.price .tabadd,.price .calc,.price.two .guar{margin-top:44px}
+.price .pstep{margin-bottom:2px}
+.tabadd .tabs2{margin-top:18px}
+.plansel{top:-13px;right:auto;left:22px;transform:scale(.9)}
+.plan.pickable.picked .plansel{transform:none}
+.price.two .plan.pickable{overflow:visible}
+@media (max-width:860px){
+  .price.two{row-gap:18px}
+  .price .tabadd,.price .calc,.price.two .guar{margin-top:36px}
+  .plansel{left:12px;top:-11px}
+  .price.two .plan.pickable{padding-top:22px}
+  .tabadd .tabs2{margin-top:20px}
+  .tabadd-sub{font-size:15px}
+}
