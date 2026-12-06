@@ -69,7 +69,7 @@
     <h1>Punch in. Punch out. Payroll ready.</h1>
     <p class="lead">Your team punches in on a tablet with a PIN and a quick face check. You see who's working from your phone, and every hour is ready for payroll.</p>
     <div class="cta">
-      <a class="btn primary" href="https://app.sepify.com/signup">Get started free</a>
+      <a class="btn primary" href="https://app.sepify.com/signup">Try it free for 14 days</a>
       <a class="btn ghost" href="#pricing">See pricing</a>
     </div>
     <p class="fine"><b>From $35 CAD a month per location, plus tax.</b> Free for 14 days, no credit card needed. Not for you? Just walk away and you won't be charged.</p>
@@ -160,8 +160,13 @@
     <section class="in sec" id="pricing">
       <div class="sechead reveal">
         <div class="eyebrow">Pricing</div>
-        <h2>Simple pricing. Nothing to lose.</h2>
-        <p>Two plans, priced per location, unlimited employees. Try either one free for 14 days.</p>
+        <h2>Try it free. No credit card.</h2>
+        <p>Use Sepify with your real team for 14 days. Love it? Add a card and keep going. Not for you? Just walk away, there's nothing to cancel.</p>
+        <ul class="trustrow">
+          <li>No credit card to start</li>
+          <li>Nothing to cancel</li>
+          <li>Keep your setup when you continue</li>
+        </ul>
         <div class="toggle" role="group" aria-label="Billing period" style="margin-top:18px">
           <button type="button" id="bm" aria-pressed="true">Monthly</button>
           <button type="button" id="by" aria-pressed="false">Yearly · 2 months free</button>
@@ -228,12 +233,17 @@
           </dl>
           <div class="calc-total" id="cTotal"></div>
           <p class="calc-fine" id="cFine"></p>
-          <a class="btn primary" id="cGo" href="https://app.sepify.com/signup?plan=essential">Start my 14-day free trial</a>
+          <a class="btn primary" id="cGo" href="https://app.sepify.com/signup?plan=essential">Start free, no card needed</a>
         </div>
         <div class="guar">
           <div class="big">14 days free</div>
-          <h3>If it doesn't solve your problem, just walk away.</h3>
-          <p>Run it with your real team for a full pay period. We don't ask for a credit card to start, so if Sepify isn't right for you, there's nothing to cancel and you won't be charged. If you like it, add a card before day 15 to keep going. One free trial per business (<a href="https://app.sepify.com/terms" style="color:inherit;text-decoration:underline">terms apply</a>).</p>
+          <h3>Here's how your free trial works</h3>
+          <ol class="trialsteps">
+            <li><span>Today</span><b>Sign up in minutes.</b> No credit card. Add your team and connect a tablet.</li>
+            <li><span>Days 1 to 14</span><b>Run it for real.</b> A full pay period with your actual team, every feature in your plan.</li>
+            <li><span>Day 14</span><b>Your choice.</b> Like it? Add a card and keep going, everything stays set up. Not for you? Do nothing. The trial just ends and you pay $0.</li>
+          </ol>
+          <p class="trialfine">One free trial per business (<a href="https://app.sepify.com/terms" style="color:inherit;text-decoration:underline">terms apply</a>).</p>
         </div>
       </div>
     </section>
@@ -883,22 +893,23 @@ window.chatId=window.chatId||(function(){var id='';return function(){if(!id){try
     $('cPlan').textContent=money(p)+per;
     payBox.hidden=!kit;
     var total=$('cTotal'), fine=$('cFine');
+    var today='<div class="ct-today"><span>'+(kit?'Your plan today':'Due today')+'</span><b>$0</b><em>14 days free, no credit card</em></div>';
     if(kit && pay==='monthly'){
       $('cTabName').textContent='Ready-to-go tablet';
       $('cTab').innerHTML='+'+money(TAB_M)+' a month <span class="only12">12 months only</span>';
       total.innerHTML = y
-        ? '<div class="ct-main"><span>First year</span><b>'+money(p)+' + '+money(TAB_M*TAB_N)+' = '+money(p+TAB_M*TAB_N)+'</b></div><div class="ct-after"><span>After that</span><b>'+money(p)+' a year</b> The tablet is paid off and it\u2019s yours.</div>'
-        : '<div class="ct-main"><span>Months 1 to 12</span><b>'+money(p+TAB_M)+' a month</b></div><div class="ct-after"><span>From month 13</span><b>'+money(p)+' a month</b> The tablet is paid off and it\u2019s yours.</div>';
+        ? today+'<div class="ct-main"><span>First year, if you keep going</span><b>'+money(p)+' + '+money(TAB_M*TAB_N)+' = '+money(p+TAB_M*TAB_N)+'</b></div><div class="ct-after"><span>After that</span><b>'+money(p)+' a year</b> The tablet is paid off and it\u2019s yours.</div>'
+        : today+'<div class="ct-main"><span>Months 1 to 12, if you keep going</span><b>'+money(p+TAB_M)+' a month</b></div><div class="ct-after"><span>From month 13</span><b>'+money(p)+' a month</b> The tablet is paid off and it\u2019s yours.</div>';
     } else if(kit){
       $('cTabName').textContent='Ready-to-go tablet';
       $('cTab').textContent=money(TAB_ONCE)+' once';
-      total.innerHTML='<div class="ct-main"><span>Your plan</span><b>'+money(p)+per+'</b></div><div class="ct-after"><span>Plus once</span><b>'+money(TAB_ONCE)+'</b> for the tablet. It\u2019s yours right away.</div>';
+      total.innerHTML=today+'<div class="ct-main"><span>Your plan, if you keep going</span><b>'+money(p)+per+'</b></div><div class="ct-after"><span>Plus once</span><b>'+money(TAB_ONCE)+'</b> for the tablet. It\u2019s yours right away.</div>';
     } else {
       $('cTabName').textContent=t==='own'?'Your own tablet':'Tablet';
       $('cTab').textContent=t==='own'?'$0':'Not added';
-      total.innerHTML='<div class="ct-main"><span>Total</span><b>'+money(p)+per+'</b></div>';
+      total.innerHTML=today+'<div class="ct-main"><span>After 14 days, only if you keep going</span><b>'+money(p)+per+'</b></div>';
     }
-    fine.textContent='Your plan is free for 14 days: its first payment is on day 15.'+(kit?(pay==='once'?' The tablet is paid when you order it, then it ships.':' The tablet\u2019s first payment is when you order it, then it ships.'):'')+' Priced per location. Plus tax.';
+    fine.textContent='No card during your trial. If you decide to keep going, you add a card and your first payment is on day 15.'+(kit?(pay==='once'?' The tablet is paid when you order it, then it ships.':' The tablet\u2019s first payment is when you order it, then it ships.'):'')+' Priced per location. Plus tax.';
     var u='https://app.sepify.com/signup?plan='+plan+(t?'&tablet='+t:''); $('cGo').href=u;
   }
   function pickPlan(m){ plan=m; plans.forEach(function(c){ var on=c.getAttribute('data-plan')===m; c.classList.toggle('picked',on); c.setAttribute('aria-pressed',on?'true':'false'); }); draw(); }
