@@ -1301,3 +1301,18 @@ p.tabnote[hidden]{display:none!important}
 .trialsteps span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gt,#0a8a4f)}
 .trialsteps b{color:var(--white,#111)}
 .trialfine{font-size:14px !important;color:var(--mute,#59615c) !important}
+
+/* quick tablet question before signup */
+.tabq{border:0;padding:0;background:transparent;width:min(520px,94vw);max-width:none}
+.tabq::backdrop{background:rgba(10,12,10,.6);backdrop-filter:blur(3px)}
+.tabq-box{position:relative;background:#fff;color:#111;border-radius:22px;padding:28px 24px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.tabq-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:#6b716d;cursor:pointer;padding:6px}
+.tabq-eyebrow{margin:0;font:600 12px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:#0b8a4f}
+.tabq h3{margin:0;font:600 clamp(21px,3vw,25px)/1.2 var(--f-display);padding-right:24px}
+.tabq-sub{margin:0;color:#525a55;font-size:15px}
+.tabq-opts{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.tabq-opt{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;cursor:pointer;background:#fff;color:#111;border:1.5px solid #d9ded9;border-radius:16px;padding:14px 16px}
+.tabq-opt b{font-size:16.5px;font-weight:600}
+.tabq-opt span{font-size:14px;color:#525a55;line-height:1.4}
+.tabq-opt:hover,.tabq-opt:focus-visible{border-color:var(--green);outline:none;box-shadow:0 0 0 2px rgba(18,183,106,.3)}
+.tabq-main{border-color:var(--green);background:#f1fbf5}
