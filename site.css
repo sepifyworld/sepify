@@ -1319,3 +1319,16 @@ p.tabnote[hidden]{display:none!important}
 .tabq-opt span{font-size:14px;color:#525a55;line-height:1.4}
 .tabq-opt:hover,.tabq-opt:focus-visible{border-color:var(--green);outline:none;box-shadow:0 0 0 2px rgba(18,183,106,.3)}
 .tabq-main{border-color:var(--green);background:#f1fbf5}
+
+/* Free plan (Dec 20, 2026): its own card above the paid plans. */
+.freeplan{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 32px;margin-bottom:22px}
+.freeplan .name{font:600 20px/1 var(--f-display);color:var(--white)}
+.freeplan .amount{margin-top:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.freeplan .amount b{font:700 40px/1 var(--f-display);color:var(--white)}
+.freeplan .amount .per{color:var(--muted,inherit);opacity:.75;font-size:14px}
+.freeplan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.freeplan li{display:flex;gap:12px;align-items:baseline}
+.freeplan li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;transform:translateY(-2px)}
+.freeplan .fp-go{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.freeplan .fp-go p{margin:0;font-size:14px;opacity:.75}
+@media (max-width:860px){.freeplan{grid-template-columns:1fr;gap:18px}}
