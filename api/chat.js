@@ -103,7 +103,7 @@ export default async function handler(req, res) {
     } else {
       return res.status(503).json({ error: 'Chat is not set up yet.' });
     }
-    reply = reply || "I can only speak to Sepify Shift: PIN and face check punch-in on any tablet, a live view of who's working from your phone, and payroll-ready hours, free for 14 days. How do you track your team's hours today?";
+    reply = reply || "I can only speak to Sepify Shift: PIN and face check punch-in on any tablet, a live view of who's working from your phone, and payroll-ready hours, free for up to 5 employees. How do you track your team's hours today?";
     await logChat(body, messages[messages.length - 1].content, reply);
     res.status(200).json({ reply });
   } catch (e) {
